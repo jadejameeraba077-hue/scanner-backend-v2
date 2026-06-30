@@ -82,5 +82,12 @@ async def start_scan(request: Request, background_tasks: BackgroundTasks):
     return {"task_id": task_id, "target_ip": target_ip}
 
 @app.get("/api/scan-status/{task_id}")
+import os
+import uvicorn
+
+# આ કોડ તમારા main.py ની સાવ છેલ્લે મૂકી દો
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
 def get_status(task_id: str):
     return SCAN_JOBS.get(task_id, {"state": "PENDING", "percent": 0, "status": "Waiting..."})
