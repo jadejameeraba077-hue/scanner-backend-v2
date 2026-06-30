@@ -27,7 +27,7 @@ def perform_nmap_scan(task_id: str, target_ip: str):
         
         # Step 2: Actively scanning common network ports
         SCAN_JOBS[task_id] = {"state": "PROGRESS", "percent": 50, "status": "Scanning common ports (21-8080)..."}
-        nm.scan(target_ip, arguments='-p 21,22,23,25,53,80,443,8080 -sT')
+       nm.scan(target_ip, arguments='-p 21,22,23,25,53,80,443,8080 -sV --version-light --unprivileged')
         
         # Step 3: Analyzing discovered port banners and services
         SCAN_JOBS[task_id] = {"state": "PROGRESS", "percent": 80, "status": "Analyzing open port banners..."}
